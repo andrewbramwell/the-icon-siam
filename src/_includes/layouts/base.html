@@ -81,6 +81,42 @@
 
         {% include "components/footer-842.html" %}
 
+        <!-- Promo popup - shows once per visit (sessionStorage) -->
+        <div id="promo-popup" role="dialog" aria-modal="true" aria-label="December promotion" hidden>
+            <div class="promo-popup-box">
+                <button class="promo-popup-close" type="button" aria-label="Close promotion">&times;</button>
+                <a href="{{ client.onlineBooking }}" target="_blank" rel="noopener">
+                    <img src="/assets/images/popup.webp" alt="December promotion: 1 hour Thai massage for £49.99, Monday to Wednesday only. Book online now." width="2160" height="2160" decoding="async">
+                </a>
+            </div>
+        </div>
+        <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var popup = document.getElementById('promo-popup');
+            if (!popup || sessionStorage.getItem('promoPopupSeen')) return;
+
+            function closePopup() {
+                popup.classList.remove('is-open');
+                document.removeEventListener('keydown', onKey);
+                setTimeout(function () { popup.hidden = true; }, 300);
+            }
+            function onKey(e) { if (e.key === 'Escape') closePopup(); }
+
+            setTimeout(function () {
+                popup.hidden = false;
+                sessionStorage.setItem('promoPopupSeen', 'true');
+                requestAnimationFrame(function () { popup.classList.add('is-open'); });
+                popup.querySelector('.promo-popup-close').focus();
+                document.addEventListener('keydown', onKey);
+            }, 1500);
+
+            popup.querySelector('.promo-popup-close').addEventListener('click', closePopup);
+            popup.querySelector('a').addEventListener('click', closePopup);
+            // Click the dark backdrop to close
+            popup.addEventListener('click', function (e) { if (e.target === popup) closePopup(); });
+        });
+        </script>
+
         <div id="popup-2064">
     <div class="cs-container">
         <button class="cs-close">
